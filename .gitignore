@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+!**/.env.prod.example
+
+# 本地数据（原始文件、模型缓存、评测产物）
+data/
+evals/reports/
+
+# 前端（web/）依赖与构建产物
+web/node_modules/
+web/dist/
+
+# 日志
+*.log
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+
+# AI 工具本地接入层（openspec init --tools zcode 生成，本地重新 init 即可还原）
+.zcode/
+
+# 本地开发文档与 AI 协作工作流（不入库，用户文档已并入根目录 README）
+docs/
+openspec/config.yaml
+openspec/changes/
+
+# Docker 持久化
+deploy/langfuse/volumes/
+web/*.d.ts
+web/tsconfig.*.tsbuildinfo

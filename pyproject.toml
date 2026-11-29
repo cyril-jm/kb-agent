@@ -1,0 +1,90 @@
+[project]
+name = "kb-agent"
+version = "0.1.0"
+description = "企业内部知识库问答 Agent：权限预过滤混合检索 + Agentic RAG + 评测门禁"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "sqlalchemy[asyncio]>=2.0",
+    "psycopg[binary,pool]>=3.2",
+    "alembic>=1.14",
+    "pgvector>=0.3",
+    "langchain>=1.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-postgres>=3.0",
+    "langchain-openai>=1.0",
+    "langchain-text-splitters>=1.0",
+    "langfuse>=5.0",
+    "docling>=2.50",
+    # OpenCV 5.x 在 macOS ARM 上没有预编译包且源码构建失败，锁定 4.x
+    "opencv-python-headless>=4,<5",
+    "jieba>=0.42",
+    "httpx>=0.27",
+    "filetype>=1.2",
+    "python-multipart>=0.0.18",
+    "pyjwt>=2.8",
+    "pwdlib[argon2]>=0.2",
+    "structlog>=24.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "testcontainers>=4.15",
+    "respx>=0.22",
+    "asgi-lifespan>=2.1",
+]
+evals = [
+    "ragas>=0.4",
+]
+local-models = [
+    "sentence-transformers>=6.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "F",    # 基础检查
+    "I",         # import 排序
+    "B",         # 常见缺陷
+    "UP",        # 使用新版本语法
+    "SIM",       # 可简化的写法
+    "ASYNC",     # 事件循环里的阻塞调用
+    "RUF",       # ruff 自带规则
+]
+# 中文项目里全角标点是正常用法，关闭歧义 Unicode 字符检查
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI 的依赖声明惯用写法：File/Form/Query/Depends 出现在参数默认值里
+extend-immutable-calls = ["fastapi.File", "fastapi.Form", "fastapi.Query", "fastapi.Depends", "fastapi.Path"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["jieba", "docling.*", "docling_core.*", "filetype"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+pythonpath = ["."]
+markers = [
+    "integration: 需要 PostgreSQL 容器",
+    "e2e: 通过 HTTP 走完整流程",
+    "security: 权限隔离回归",
+    "eval: 调用真实模型的评测，默认不运行",
+]
