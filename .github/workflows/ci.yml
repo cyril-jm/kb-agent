@@ -12,4 +12,8 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run mypy app
+      # 集成测试只构造 OpenAI client、不真调 API，占位 key 即可满足启动校验
       - run: uv run pytest -m "not eval"
+        env:
+          LLM__API_KEY: ci-dummy
+          EMBEDDING__API_KEY: ci-dummy

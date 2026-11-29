@@ -13,8 +13,8 @@ __pycache__/
 !.env.example
 !**/.env.prod.example
 
-# 本地数据（原始文件、模型缓存、评测产物）
-data/
+# 本地数据（原始文件、模型缓存、评测产物）；只忽略仓库根目录的 data/，不误伤 app/rag/data/
+/data/
 evals/reports/
 
 # 前端（web/）依赖与构建产物
