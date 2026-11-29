@@ -1,0 +1,33 @@
+# 端口冲突规避 override（与官方 docker-compose.yml 叠加使用，不修改官方文件）。
+#
+# 本机 3000/3030/5432/6379/8123/9000/9090 等宿主端口已被其他项目占用，
+# 官方 compose 中除 web 外的宿主端口绑定并非运行必需（容器间走内部网络），
+# 这里用 `!override` 全量替换各服务 ports：
+#   - langfuse-web 映射到宿主 3400（需同步设置 NEXTAUTH_URL 与应用侧 LANGFUSE__HOST）
+#   - 其余服务不绑定宿主端口，仅限 compose 网络内部访问
+#   - langfuse-ai-gateway 的 3031 未冲突，保持官方配置
+#
+# 启动命令：
+#   docker compose -p langfuse \
+#     -f deploy/langfuse/docker-compose.yml \
+#     -f deploy/langfuse/docker-compose.override.yml \
+#     --env-file deploy/langfuse/.env up -d
+services:
+  langfuse-worker:
+    ports: !override []
+
+  langfuse-web:
+    ports: !override
+      - "3400:3000"
+
+  clickhouse:
+    ports: !override []
+
+  minio:
+    ports: !override []
+
+  redis:
+    ports: !override []
+
+  postgres:
+    ports: !override []

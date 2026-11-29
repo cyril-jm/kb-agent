@@ -1,0 +1,33 @@
+# 版本控制与本地状态
+.git
+.gitignore
+
+# Python 本地产物
+.venv
+__pycache__
+*.py[cod]
+.mypy_cache
+.pytest_cache
+.ruff_cache
+
+# 环境与密钥（容器里用 compose 的 env_file 注入）
+.env
+.env.*
+!.env.example
+deploy/langfuse/.env
+
+# 本地数据与评测产物
+data/
+evals/reports/
+
+# 前端依赖与本地构建产物（Dockerfile 里用 node 阶段重新构建）
+web/node_modules/
+web/dist/
+
+# 文档与持续集成（镜像只需要运行时代码）
+docs/
+
+# Docker 自身
+Dockerfile
+docker-compose.yml
+.dockerignore

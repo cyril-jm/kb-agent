@@ -1,0 +1,59 @@
+# Langfuse 自托管占用本机 5432，kb-agent 的数据库使用 5433
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    container_name: kb-agent-db
+    environment:
+      POSTGRES_USER: kb_agent
+      POSTGRES_PASSWORD: kb_agent
+      POSTGRES_DB: kb_agent
+    ports:
+      - "5433:5432"
+    volumes:
+      - kb_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kb_agent -d kb_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: kb-agent-api
+    # 单实例演示：迁移随 api 启动执行；多实例部署时拆成独立步骤
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    env_file: .env
+    environment:
+      # 容器内连 compose 网络里的 db，覆盖 .env 里的 localhost:5433
+      DATABASE__URL: postgresql+psycopg://kb_agent:kb_agent@db:5432/kb_agent
+      # Langfuse 跑在独立的 compose 项目里，容器内经宿主机访问（覆盖 .env 的 localhost）
+      LANGFUSE__HOST: http://host.docker.internal:3400
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - rawdata:/app/data                # 与 worker 共享原始文件
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux 上也能解析；Mac 无害
+
+  worker:
+    build: .
+    container_name: kb-agent-worker
+    command: python -m app.ingest.worker
+    env_file: .env
+    environment:
+      DATABASE__URL: postgresql+psycopg://kb_agent:kb_agent@db:5432/kb_agent
+      LANGFUSE__HOST: http://host.docker.internal:3400
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - rawdata:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  kb_pgdata:
+  rawdata:
