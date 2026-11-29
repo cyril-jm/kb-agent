@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  /* 深色主题基色（与 README 横幅同一套视觉语言） */
+  --color-base-950: #0a1120;
+  --color-base-900: #0c1424;
+  --color-base-850: #0f1729;
+  --color-base-800: #16203a;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-base-950);
+  color: #e2e8f0;
+}
+
+/* 细滚动条，贴近桌面客户端观感（深色） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(51 65 85) transparent;
+}
+
+::selection {
+  background: rgb(34 211 238 / 0.25);
+}
