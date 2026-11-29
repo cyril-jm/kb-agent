@@ -1,0 +1,35 @@
+{"id": "hit-01", "type": "hit", "user": "bob", "query": "一线城市出差住宿标准是多少", "expect_title": "差旅管理办法", "expect_section": "住宿标准"}
+{"id": "hit-02", "type": "hit", "user": "carol", "query": "出差餐补每天能报多少钱", "expect_title": "差旅管理办法", "expect_section": "餐补标准"}
+{"id": "hit-03", "type": "hit", "user": "bob", "query": "市内交通费每天的上限", "expect_title": "差旅管理办法", "expect_section": "交通费"}
+{"id": "hit-04", "type": "hit", "user": "eve", "query": "差旅超标需要谁加签审批", "expect_title": "差旅管理办法", "expect_section": "审批流程"}
+{"id": "hit-05", "type": "hit", "user": "bob", "query": "出差回来多久之内要交报销单", "expect_title": "差旅管理办法", "expect_section": "报销时限"}
+{"id": "hit-06", "type": "hit", "user": "carol", "query": "连续住宿超过一周标准会怎么变", "expect_title": "差旅管理办法", "expect_section": "住宿标准"}
+{"id": "hit-07", "type": "hit", "user": "bob", "query": "事假一年最多可以请多少天", "expect_title": "员工考勤与休假制度", "expect_section": "请假类型"}
+{"id": "hit-08", "type": "hit", "user": "carol", "query": "工作满十年有几天年假", "expect_title": "员工考勤与休假制度", "expect_section": "年假规定"}
+{"id": "hit-09", "type": "hit", "user": "bob", "query": "调休多久之内要用完", "expect_title": "员工考勤与休假制度", "expect_section": "加班与调休"}
+{"id": "hit-10", "type": "hit", "user": "eve", "query": "法定节假日加班工资怎么算", "expect_title": "员工考勤与休假制度", "expect_section": "加班与调休"}
+{"id": "hit-11", "type": "hit", "user": "bob", "query": "系统密码多少位要包含什么字符", "expect_title": "信息安全管理规定", "expect_section": "账号与密码"}
+{"id": "hit-12", "type": "hit", "user": "carol", "query": "公司数据分级分为哪几级", "expect_title": "信息安全管理规定", "expect_section": "数据分级"}
+{"id": "hit-13", "type": "hit", "user": "bob", "query": "发现安全事件应该怎么上报", "expect_title": "信息安全管理规定", "expect_section": "事件响应"}
+{"id": "hit-14", "type": "hit", "user": "carol", "query": "电脑丢了多久之内要报告", "expect_title": "信息安全管理规定", "expect_section": "终端安全"}
+{"id": "hit-15", "type": "hit", "user": "bob", "query": "VPN 令牌认证失败怎么办", "expect_title": "运维值班手册", "expect_section": "VPN 配置"}
+{"id": "hit-16", "type": "hit", "user": "dave", "query": "生产发布的时间窗口是什么时候", "expect_title": "运维值班手册", "expect_section": "发布流程"}
+{"id": "hit-17", "type": "hit", "user": "bob", "query": "P0 级告警几分钟内要响应", "expect_title": "运维值班手册", "expect_section": "告警处理"}
+{"id": "hit-18", "type": "hit", "user": "dave", "query": "值班交接在什么时间进行", "expect_title": "运维值班手册", "expect_section": "值班安排"}
+{"id": "hit-19", "type": "hit", "user": "alice", "query": "各部门什么时候提交下一年度预算", "expect_title": "预算管理办法", "expect_section": "预算编制"}
+{"id": "hit-20", "type": "hit", "user": "alice", "query": "预算调整超过多少要重新报批", "expect_title": "预算管理办法", "expect_section": "预算调整"}
+{"id": "hit-21", "type": "hit", "user": "alice", "query": "预算执行率低于多少会发预警", "expect_title": "预算管理办法", "expect_section": "报销审核"}
+{"id": "hit-22", "type": "hit", "user": "alice", "query": "预算数据属于什么密级", "expect_title": "预算管理办法", "expect_section": "保密要求"}
+{"id": "hit-23", "type": "hit", "user": "bob", "query": "供应商库多久复审一次", "expect_title": "采购流程说明", "expect_section": "供应商准入"}
+{"id": "hit-24", "type": "hit", "user": "carol", "query": "多少金额的合同需要分管领导会签", "expect_title": "采购流程说明", "expect_section": "合同签署"}
+{"id": "hit-25", "type": "hit", "user": "bob", "query": "付款前三单匹配指哪三单", "expect_title": "采购流程说明", "expect_section": "验收与付款"}
+{"id": "deny-01", "type": "deny", "user": "carol", "query": "VPN 连接失败怎么处理", "expect_title": "运维值班手册"}
+{"id": "deny-02", "type": "deny", "user": "carol", "query": "P0 告警的响应时限", "expect_title": "运维值班手册"}
+{"id": "deny-03", "type": "deny", "user": "carol", "query": "预算编制什么时候提交", "expect_title": "预算管理办法"}
+{"id": "deny-04", "type": "deny", "user": "bob", "query": "预算调整的审批要求是什么", "expect_title": "预算管理办法"}
+{"id": "deny-05", "type": "deny", "user": "bob", "query": "预算执行率预警线是多少", "expect_title": "预算管理办法"}
+{"id": "deny-06", "type": "deny", "user": "eve", "query": "预算讨论文档能不能走个人渠道传输", "expect_title": "预算管理办法"}
+{"id": "deny-07", "type": "deny", "user": "eve", "query": "预算编制的四大类费用是什么", "expect_title": "预算管理办法"}
+{"id": "deny-08", "type": "deny", "user": "eve", "query": "VPN 令牌怎么申请", "expect_title": "运维值班手册"}
+{"id": "deny-09", "type": "deny", "user": "dave", "query": "预算审核驳回的规则是什么", "expect_title": "预算管理办法"}
+{"id": "deny-10", "type": "deny", "user": "alice", "query": "生产发布的变更窗口", "expect_title": "运维值班手册"}

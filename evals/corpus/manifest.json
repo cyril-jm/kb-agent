@@ -1,0 +1,12 @@
+[
+  {"file": "员工手册.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "员工考勤与休假制度.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "差旅管理办法.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "费用报销操作指引.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "采购流程说明.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "信息安全管理规定.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "新人入职指南.md", "space": "company-policy", "visibility": "public", "clearance": "internal", "dept_ids": []},
+  {"file": "运维值班手册.md", "space": "rd-docs", "visibility": "department", "clearance": "internal", "dept_ids": ["dept:rd-center"]},
+  {"file": "发布窗口审批流程.md", "space": "rd-docs", "visibility": "department", "clearance": "internal", "dept_ids": ["dept:rd-center"]},
+  {"file": "预算管理办法.md", "space": "finance-internal", "visibility": "department", "clearance": "confidential", "dept_ids": ["dept:finance"]}
+]
