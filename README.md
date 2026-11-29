@@ -18,7 +18,7 @@ answers with clickable citation superscripts, refuses explicitly when there is n
 
 ![KB Agent](assets/banner-en.png)
 
-![Demo](assets/qa-demo.webm)
+![Demo](assets/qa-demo.gif)
 
 </div>
 
