@@ -18,7 +18,7 @@
 
 ![KB Agent](assets/banner.png)
 
-![问答演示](assets/qa-demo.webm)
+![问答演示](assets/qa-demo.gif)
 
 </div>
 
